@@ -4,7 +4,7 @@ on:
   push:
 
 env:
-  P7ZIP_V: '26.01'
+  P7ZIP_V: '26.02'
   COSMOCC_V: '4.0.2'
 
 jobs:

@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-P7ZIP_V=26.01
+P7ZIP_V="${P7ZIP_V:-26.02}"
 WASI_SDK="${WASI_SDK:-$HOME/wasi-sdk}"
 NPROC=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 
@@ -19,8 +19,9 @@ if [ ! -d 7zip ]; then
   git clone https://github.com/ip7z/7zip
 fi
 cd 7zip
-git checkout "$P7ZIP_V" 2>/dev/null || true
+git fetch --tags --quiet
 git checkout -- .
+git checkout "$P7ZIP_V"
 
 # Apply patches (git apply fails loudly if hunks don't match)
 git apply "$SCRIPT_DIR/patches/01-rename-last-error-remove-werror.patch"

@@ -2315,12 +2315,12 @@ index dc4de14..7c4b45d 100644
    }
    // The value of the seek pointer shall not be modified by a call to ftruncate().
 diff --git a/CPP/Windows/FileIO.h b/CPP/Windows/FileIO.h
-index 26edef4..5fbe247 100644
+index a202df5..5fbe247 100644
 --- a/CPP/Windows/FileIO.h
 +++ b/CPP/Windows/FileIO.h
 @@ -33,7 +33,7 @@
  
- #include "Defs.h"
+ #include "WinDefs.h"
  
 -HRESULT GetLastError_noZero_HRESULT();
 +HRESULT Get7zLastError_noZero_HRESULT();

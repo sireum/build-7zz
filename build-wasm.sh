@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-P7ZIP_V="${P7ZIP_V:-26.02}"
+P7ZIP_V="${P7ZIP_V:-26.06}"
 WASI_SDK="${WASI_SDK:-$HOME/wasi-sdk}"
 NPROC=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 
@@ -68,7 +68,7 @@ cd "$SCRIPT_DIR"
 cp 7zip/CPP/7zip/Bundles/Alone2/_o_wasm/7zz.wasm .
 
 echo "=== Step 3: GraalWasm variant ==="
-wasm-opt --all-features -O2 \
+wasm-opt --all-features --disable-compact-imports -O2 \
   7zz.wasm -o 7zz_graal.wasm
 
 echo "=== Build complete ==="

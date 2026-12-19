@@ -4,8 +4,12 @@ on:
   push:
 
 env:
-  P7ZIP_V: '26.02'
-  COSMOCC_V: '4.0.2'
+  P7ZIP_V: '26.06'
+  COSMOCC_V: '5.1.0'
+  # From sireum/cosmopolitan: 5.1.0 with a fix for optimized code that reads thread-local variables.
+  COSMOCC_RELEASE: 'cosmocc-5.1.0-b4abb844-sireum.1'
+  WASI_SDK_V: '35'
+  BINARYEN_V: 'version_134.a'
 
 jobs:
   cosmo:
@@ -42,16 +46,14 @@ jobs:
         uses: actions/checkout@v4
       - name: Install wasi-sdk
         run: |
-          WASI_SDK_URL=$(curl -s https://api.github.com/repos/WebAssembly/wasi-sdk/releases/latest \
-            | grep -o '"browser_download_url": *"[^"]*x86_64-linux.tar.gz"' \
-            | head -1 | cut -d'"' -f4)
-          curl -LO "$WASI_SDK_URL"
+          curl -fLO "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-${WASI_SDK_V}/wasi-sdk-${WASI_SDK_V}.0-x86_64-linux.tar.gz"
           tar xzf wasi-sdk-*-x86_64-linux.tar.gz
           mv wasi-sdk-*-x86_64-linux ~/wasi-sdk
       - name: Install binaryen
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q binaryen
+          curl -fLO "https://github.com/WebAssembly/binaryen/releases/download/${BINARYEN_V}/binaryen-${BINARYEN_V}-x86_64-linux.tar.gz"
+          tar xzf binaryen-*-x86_64-linux.tar.gz
+          sudo cp binaryen-*/bin/* /usr/local/bin/
       - name: Build WASM
         run: |
           bash build-wasm.sh
